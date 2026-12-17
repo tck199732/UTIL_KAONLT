@@ -26,7 +26,7 @@ ANALYSISPATH="/group/c-kaonlt/USERS/${USER}"
 # HCANAPATH="/group/c-kaonlt/hcana_09_07_24_Root6_24_08_Alma9"
 HCANAPATH="/group/c-kaonlt/hcana_14_05_26"
 
-REPLAYPATH="${ANALYSISPATH}/hallc_replay_lt_latest"
+REPLAYPATH="${ANALYSISPATH}/hallc_replay_lt"
 UTILPATH="${REPLAYPATH}/UTIL_KAONLT"
 OUTPATH="${UTILPATH}/OUTPUT/Analysis"
 ROOTPATH="${UTILPATH}/ROOTfiles/Analysis"
@@ -49,6 +49,6 @@ cd "$REPLAYPATH"
 source "$REPLAYPATH/setup.sh"
 # #################################################################################################################################################
 
-eval "$HCANA_EXE -l -q -b \"SCRIPTS/HMS/PRODUCTION/replay_production_hms_coin_latest.C($RUNNUMBER,$MAXEVENTS)\"" 
+eval "$HCANA_EXE -l -q -b \"SCRIPTS/HMS/PRODUCTION/replay_production_hms_coin.C($RUNNUMBER,$MAXEVENTS)\"" 
 
-eval "$HCANA_EXE -l -q -b \"SCRIPTS/SHMS/PRODUCTION/replay_production_shms_coin_latest.C($RUNNUMBER,$MAXEVENTS)\""
+eval "$HCANA_EXE -l -q -b \"SCRIPTS/SHMS/PRODUCTION/replay_production_shms_coin.C($RUNNUMBER,$MAXEVENTS)\""
