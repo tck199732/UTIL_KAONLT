@@ -1,44 +1,54 @@
 #! /bin/bash
 
-# Stephen JD Kay - University of Regina - 07/09/21
-# This script executes a full (all events) version of the 50k replay on each spectrometer arm
-# It then produces a few quick plots of the relevant optics quantities
-# To run this script, execute ./run_optics $RUNNUMBER$
-
-#################################################################################################################################################
-
-echo "Starting optics analysis"
-echo "I take 1 argument - run number"
-# Input params - run number
+# Input params - run number and max number of events
 RUNNUMBER=$1
-if [[ -z "$1" ]]; then
-    echo "I need an input run number"
-    echo "Please provide a run number as input"
-fi
+MAXEVENTS=-1
 
-#################################################################################################################################################
+# Volatile Path: /volatile/hallc/c-kaonlt/ckin
+# Analysis Path: /group/c-kaonlt/USERS/ckin
+# HCANA Path: /group/c-kaonlt/hcana
+# Replay Path: /group/c-kaonlt/USERS/ckin/hallc_replay_lt
+# Util Path: /group/c-kaonlt/USERS/ckin/hallc_replay_lt/UTIL_KAONLT
+# Package Path: /home/ckin/.local/lib/python3.4/site-packages/ltsep
+# Output Path: /group/c-kaonlt/USERS/ckin/hallc_replay_lt/UTIL_KAONLT/OUTPUT/Analysis
+# Root Path: /group/c-kaonlt/USERS/ckin/hallc_replay_lt/UTIL_KAONLT/ROOTfiles/Analysis
+# Report Path: /group/c-kaonlt/USERS/ckin/hallc_replay_lt/UTIL_KAONLT/REPORT_OUTPUT/Analysis
+# Cut Path: /group/c-kaonlt/USERS/ckin/hallc_replay_lt/UTIL_KAONLT/DB/CUTS
+# Param Path: /group/c-kaonlt/USERS/ckin/hallc_replay_lt/UTIL_KAONLT/DB/PARAM
+# Script Path: /group/c-kaonlt/USERS/ckin/hallc_replay_lt/UTIL_KAONLT/scripts
+# Analysis Type: Kaon
+# User: ckin
+# Host: ifarm2401.jlab.org
 
-# Set path depending upon hostname. Change or add more as needed  
-if [[ "${HOSTNAME}" = *"cdaq"* ]]; then
-    REPLAYPATH="/home/cdaq/hallc-online/hallc_replay_lt"
-fi
+VOLATILEPATH="/volatile/hallc/c-kaonlt/${USER}"
+ANALYSISPATH="/group/c-kaonlt/USERS/${USER}"
+# HCANAPATH="/group/c-kaonlt/hcana" # wrong
+# HCANAPATH="/group/c-kaonlt/hcana_09_07_24_Root6_24_08_Alma9"
+HCANAPATH="/group/c-kaonlt/hcana_14_05_26"
 
-UTILPATH="${REPLAYPATH}/UTIL_PION"
-cd $REPLAYPATH
+REPLAYPATH="${ANALYSISPATH}/hallc_replay_lt"
+UTILPATH="${REPLAYPATH}/UTIL_KAONLT"
+OUTPATH="${UTILPATH}/OUTPUT/Analysis"
+ROOTPATH="${UTILPATH}/ROOTfiles/Analysis"
+REPORTPATH="${UTILPATH}/REPORT_OUTPUT/Analysis"
+CUTPATH="${UTILPATH}/DB/CUTS"
+PARAMPATH="${UTILPATH}/DB/PARAM"
+SCRIPTPATH="${UTILPATH}/scripts"
+ANATYPE="Kaon"
+USER="${USER}"
+HOST="${HOSTNAME}"
 
-###################################################################################################################################################
+HCANA_EXE="${HCANAPATH}/build/bin/hcana"
 
-# Carry out a full replay of each spectrometer
-if [ ! -f "$REPLAYPATH/ROOTfiles/Analysis/50k/hms_coin_replay_production_${RUNNUMBER}_-1.root" ]; then
-    eval "$REPLAYPATH/hcana -l -q \"SCRIPTS/HMS/PRODUCTION/replay_production_hms_coin.C($RUNNUMBER,-1)\""
-else echo "HMS replayfile already found for this run in $REPLAYPATH/ROOTfiles/Analysis/50k/ - Skipping HMS replay step"
-fi
+# #################################################################################################################################################
 
-sleep 3
+cd "$HCANAPATH"
+source "$HCANAPATH/setup.sh"
 
-if [ ! -f "$REPLAYPATH/ROOTfiles/Analysis/50k/shms_coin_replay_production_${RUNNUMBER}_-1.root" ]; then
-    eval "$REPLAYPATH/hcana -l -q \"SCRIPTS/SHMS/PRODUCTION/replay_production_shms_coin.C($RUNNUMBER,-1)\""
-else echo "SHMS replayfile already found for this run in $REPLAYPATH/ROOTfiles/Analysis/50k/ - Skipping SHMS replay step"
-fi
+cd "$REPLAYPATH"
+source "$REPLAYPATH/setup.sh"
+# #################################################################################################################################################
 
-exit 0
+eval "$HCANA_EXE -l -q -b \"SCRIPTS/HMS/PRODUCTION/replay_production_hms_coin.C($RUNNUMBER,$MAXEVENTS)\"" 
+
+eval "$HCANA_EXE -l -q -b \"SCRIPTS/SHMS/PRODUCTION/replay_production_shms_coin.C($RUNNUMBER,$MAXEVENTS)\""

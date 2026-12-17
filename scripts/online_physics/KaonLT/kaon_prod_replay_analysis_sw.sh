@@ -29,7 +29,7 @@ ANALYSISPATH="/group/c-kaonlt/USERS/${USER}"
 # HCANAPATH="/group/c-kaonlt/hcana_09_07_24_Root6_24_08_Alma9"
 HCANAPATH="/group/c-kaonlt/hcana_14_05_26"
 
-REPLAYPATH="${ANALYSISPATH}/hallc_replay_lt_latest"
+REPLAYPATH="${ANALYSISPATH}/hallc_replay_lt"
 UTILPATH="${REPLAYPATH}/UTIL_KAONLT"
 OUTPATH="${UTILPATH}/OUTPUT/Analysis"
 ROOTPATH="${UTILPATH}/ROOTfiles/Analysis"
