@@ -4,6 +4,7 @@ echo "Starting analysis of Proton events"
 echo "I take as arguments the run number and number of events!"
 # Input params - run number and max number of events
 RUNNUMBER=$1
+DATA_DIR="./cache"
 if [[ -z "$1" ]]; then
     echo "I need a run number"
     echo "Please provide a run number as input"
@@ -42,15 +43,17 @@ source "$REPLAYPATH/setup.sh"
 
 ###################################################################################################################################################
 mkdir -p $REPLAYPATH/PARAM/HMS/BCM/CALIB
+mkdir -p "$REPLAYPATH/ROOTfiles/Scalers" "$REPLAYPATH/REPORT_OUTPUT/Scalers"
 echo "*" > $REPLAYPATH/PARAM/HMS/BCM/CALIB/.gitignore
 
 SCALER_NEVENTS=150000
 # SCALER_NEVENTS=10000
-eval "$HCANA -l -q \"SCRIPTS/COIN/SCALERS/replay_coin_scalers_updated.C($RUNNUMBER,$SCALER_NEVENTS)\""
+"$HCANA" -l -q \
+    "SCRIPTS/COIN/SCALERS/replay_KaonLT_coin_scalers.C($RUNNUMBER,$SCALER_NEVENTS,1,\"$DATA_DIR\")"
 cd "$REPLAYPATH/CALIBRATION/bcm_current_map"
 root -b -l<<EOF 
 .L ScalerCalib.C
-.x run.C("${UTILPATH}/ROOTfiles/Scalers/coin_replay_scalers_${RUNNUMBER}_${SCALER_NEVENTS}.root")
+.x run.C("${REPLAYPATH}/ROOTfiles/Scalers/coin_KaonLT_replay_scalers_${RUNNUMBER}_${SCALER_NEVENTS}.root")
 .q  
 EOF
 
@@ -62,7 +65,8 @@ REPORT_DIR="$UTILPATH/REPORT_OUTPUT/Analysis/HeeP"
 mkdir -p "$REPORT_DIR"
 REPORT_FILE="$REPORT_DIR/${ANATYPE}_output_coin_production_Summary_${RUNNUMBER}_${MAXEVENTS}.report"
 
-eval "$HCANA -l -q \"SCRIPTS/COIN/PRODUCTION/FullReplay_${ANATYPE}LT_HeeP_Coin_updated.C($RUNNUMBER,$MAXEVENTS)\"" | tee $REPORT_FILE
+"$HCANA" -l -q \
+    "SCRIPTS/COIN/PRODUCTION/FullReplay_KaonLT_HeeP_Coin.C($RUNNUMBER,$MAXEVENTS,false,\"$DATA_DIR\")" | tee "$REPORT_FILE"
 
 ##################################################################################################################################
 

@@ -4,6 +4,7 @@
 RUNNUMBER=$1
 TARGET=$2
 MAXEVENTS=-1
+DATA_DIR="./cache"
 # MAXEVENTS=20000
 
 
@@ -66,4 +67,5 @@ source "$REPLAYPATH/setup.sh"
 # else echo "Scaler replayfile already found for this run in $REPLAYPATH/ROOTfiles/Scalers - Skipping scaler replay step"
 # fi
 
-eval "$HCANA_EXE -l -q -b \"SCRIPTS/COIN/PRODUCTION/FullReplay_${ANATYPE}LT_Phys_Prod_updated.C($RUNNUMBER,$MAXEVENTS)\"" 
+"$HCANA_EXE" -l -q -b \
+    "SCRIPTS/COIN/PRODUCTION/FullReplay_KaonLT_Phys_Prod.C($RUNNUMBER,$MAXEVENTS,false,\"$DATA_DIR\")"

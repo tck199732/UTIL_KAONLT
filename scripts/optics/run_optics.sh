@@ -3,6 +3,9 @@
 # Input params - run number and max number of events
 RUNNUMBER=$1
 MAXEVENTS=-1
+OUTPUT_DIR="ROOTfiles/Analysis/50k"
+DBASE="DBASE/COIN/standard_KaonLT_NoOffsets.database"
+DATA_DIR="./cache"
 
 # Volatile Path: /volatile/hallc/c-kaonlt/ckin
 # Analysis Path: /group/c-kaonlt/USERS/ckin
@@ -49,6 +52,8 @@ cd "$REPLAYPATH"
 source "$REPLAYPATH/setup.sh"
 # #################################################################################################################################################
 
-eval "$HCANA_EXE -l -q -b \"SCRIPTS/HMS/PRODUCTION/replay_production_hms_coin.C($RUNNUMBER,$MAXEVENTS)\"" 
+"$HCANA_EXE" -l -q -b \
+    "SCRIPTS/HMS/PRODUCTION/replay_production_hms_coin.C($RUNNUMBER,$MAXEVENTS,0,\"$OUTPUT_DIR\",\"$DBASE\",\"$DATA_DIR\")"
 
-eval "$HCANA_EXE -l -q -b \"SCRIPTS/SHMS/PRODUCTION/replay_production_shms_coin.C($RUNNUMBER,$MAXEVENTS)\""
+"$HCANA_EXE" -l -q -b \
+    "SCRIPTS/SHMS/PRODUCTION/replay_production_shms_coin.C($RUNNUMBER,$MAXEVENTS,1,\"$OUTPUT_DIR\",\"$DBASE\",\"$DATA_DIR\")"
